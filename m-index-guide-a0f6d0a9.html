@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>PG模拟器 · 快速识别与使用说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7fbfc;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1b2b36;
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 标题与品牌区 */
+        .hero {
+            margin-bottom: 40px;
+            padding: 32px 20px;
+            background: linear-gradient(145deg, #e7f3f1 0%, #d4e8e5 100%);
+            border-radius: 32px;
+            box-shadow: 0 6px 18px rgba(40, 94, 86, 0.08);
+            border: 1px solid rgba(80, 150, 140, 0.18);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0f3f3a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3d6f68;
+            background: rgba(255,255,255,0.5);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid #98c4bc;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #26534a;
+            max-width: 680px;
+        }
+
+        /* 网格卡片 */
+        .grid-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 42px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px 22px;
+            box-shadow: 0 4px 12px rgba(30, 75, 68, 0.06);
+            border: 1px solid #dbeae7;
+            transition: all 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #8ec0b6;
+            box-shadow: 0 8px 22px rgba(40, 110, 100, 0.08);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #14534a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h2::before {
+            content: "▍";
+            color: #2f9586;
+            font-size: 1.5rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.98rem;
+            color: #1e3b36;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: #3da392;
+            font-weight: bold;
+            position: absolute;
+            left: 2px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            background: #e1f1ed;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #1d554b;
+            border: 1px solid #b7d5ce;
+        }
+
+        .inline-link {
+            color: #0b6b5d;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #88c0b4;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .inline-link:hover {
+            color: #044d41;
+            border-bottom-color: #1b8a77;
+        }
+
+        .note-box {
+            background: #eef6f3;
+            border-left: 5px solid #389f8b;
+            padding: 18px 22px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 0.95rem;
+            color: #173d37;
+        }
+
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 18px 0;
+        }
+
+        .faq-item {
+            background: #f9fdfc;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 1px solid #d1e3de;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #115147;
+            margin-bottom: 5px;
+        }
+
+        .faq-item p {
+            margin: 0;
+            font-size: 0.93rem;
+        }
+
+        .cta-sentence {
+            background: #d0e7e1;
+            padding: 20px 24px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 1.05rem;
+            color: #0b423b;
+            margin-top: 32px;
+            border: 1px solid #9acaba;
+        }
+
+        .cta-sentence a {
+            color: #0a5a4c;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #66b2a2;
+        }
+
+        .cta-sentence a:hover {
+            color: #043d33;
+            border-bottom-color: #267f6e;
+        }
+
+        .footer-note {
+            margin-top: 48px;
+            font-size: 0.85rem;
+            color: #5d7c75;
+            border-top: 1px solid #cbdcd7;
+            padding-top: 24px;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        /* 响应式 */
+        @media (min-width: 640px) {
+            body { padding: 32px 24px 60px; }
+            .hero { padding: 44px 36px; }
+            .hero h1 { font-size: 2.6rem; }
+            .grid-card { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (min-width: 900px) {
+            .grid-card { grid-template-columns: 1fr 1fr 1fr; }
+            .faq-mini { grid-template-columns: 1fr 1fr; }
+            .hero { padding: 56px 44px; }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 { font-size: 1.8rem; }
+            .card { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 摘要 -->
+    <div class="hero">
+        <h1>
+            PG模拟器
+            <small>快速识别 · 产品说明</small>
+        </h1>
+        <p>面向希望快速判断网站用途的用户：此处提供基于 PG 模拟环境的轻量介绍与使用指引。不渲染夸张效果，只陈述实际功能边界与典型场景。</p>
+    </div>
+
+    <!-- 网格卡片：亮点 + 使用建议 + 场景 -->
+    <div class="grid-card">
+
+        <div class="card">
+            <h2>功能摘要</h2>
+            <p>PG模拟器聚焦于模拟核心交互逻辑，用户可通过浏览器直接体验流程演示。无需安装额外插件，页面以卡片、状态反馈为主，保持低理解成本。</p>
+            <div class="badge-list">
+                <span class="badge">零安装</span>
+                <span class="badge">响应式界面</span>
+                <span class="badge">演示导向</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>亮点特征</h2>
+            <ul>
+                <li>轻量前端模拟，不依赖复杂后端环境</li>
+                <li>视觉反馈清晰，操作区域与状态区分离</li>
+                <li>移动端布局适配良好，窄屏下依然可读</li>
+                <li>演示数据为静态示例，无动态写入</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>使用建议</h2>
+            <p>适合想要快速了解 PG 类模拟样式、界面排布的用户。建议使用最新版 Chrome、Safari 或 Firefox 以获得最佳网格与卡片对齐效果。所有演示仅为概念示意，不涉及真实交易或数据处理。</p>
+        </div>
+
+    </div>
+
+    <!-- 嵌入链接的说明句子 -->
+    <div class="note-box">
+        <strong>📌 适用人群</strong>
+        <p style="margin-top: 8px;">如果你正在寻找一个能快速展示 PG 风格模拟界面的页面，可以直接访问 <a href="https://m-index-pg.com" class="inline-link">PG模拟器</a> 查看当前版本。页面结构偏向产品说明型，主要帮助新用户理解该站点的定位与边界。</p>
+    </div>
+
+    <!-- FAQ 摘要 (非完整FAQ，只取3条典型) -->
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.25rem; font-weight: 600; color: #14534a; margin-bottom: 14px;">常见理解点</h2>
+        <div class="faq-mini">
+            <div class="faq-item">
+                <strong>这是正式产品吗？</strong>
+                <p>当前页面为产品说明介绍页，所指向的 <a href="https://m-index-pg.com" class="inline-link">PG模拟器</a> 以演示和功能预览为主，并非完整上线平台。</p>
+            </div>
+            <div class="faq-item">
+                <strong>需要注册或登录吗？</strong>
+                <p>不需要。所有模拟交互均为前端示意，无账户系统，也不收集个人信息。</p>
+            </div>
+            <div class="faq-item">
+                <strong>数据是否实时？</strong>
+                <p>演示数据为静态示例，用于展示界面排版与反馈样式，不具备实时数据更新能力。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 + 第二个链接句子 (避免相同句式) -->
+    <div style="background: #f3faf8; border-radius: 28px; padding: 22px 24px; border: 1px solid #c7ded7; margin-bottom: 24px;">
+        <p style="font-size: 1rem; color: #17453d; margin-bottom: 6px;"><strong>🔍 访问说明</strong></p>
+        <p style="color: #1a4d43;">该网站不提供下载、注册或金融操作。所有界面均以模拟与信息展示为目的。若想直接体验界面布局与交互示意，可前往 <a href="https://m-index-pg.com" class="inline-link">PG模拟器</a> 查看当前版本内容。请根据自身判断决定是否继续浏览。</p>
+    </div>
+
+    <!-- 第二个嵌入链接 (自然融入句子，避免重复前一句式) -->
+    <div class="cta-sentence">
+        <span>如有兴趣进一步了解界面风格与演示流程，可直接浏览</span>
+        <a href="https://m-index-pg.com">PG模拟器</a>
+        <span>，查看最新布局与卡片示例。</span>
+    </div>
+
+    <div class="footer-note">
+        <span>产品说明页 · 信息仅供参考 · 界面以实际页面为准</span>
+    </div>
+
+</div>
+</body>
+</html>
